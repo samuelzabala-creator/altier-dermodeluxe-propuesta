@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ALTIÉR Dermodeluxe · Mockup realista</title>
+<style>
+  :root{
+    --fucsia:#E5007D;
+    --champagne:#d4b896;
+    --gold:#c9a96e;
+    --warm:#f3ecdf;
+    --warm2:#e8dcc6;
+    --beige:#f4ede0;
+    --dark:#0a0a0a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0a0a0a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;scroll-behavior:smooth}
+  body{padding-top:64px}
+
+  .nav{position:fixed;top:0;left:0;right:0;height:64px;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid #1f1f1f;z-index:100;display:flex;align-items:center;padding:0 32px;gap:32px;overflow-x:auto}
+  .nav .logo{font-family:Georgia,serif;font-size:18px;letter-spacing:6px;color:#fff;font-weight:300}
+  .nav a{color:#999;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;font-weight:500}
+  .nav a:hover{color:#fff}
+  .nav a.back{color:var(--champagne)}
+
+  section{padding:80px 32px;border-bottom:1px solid #161616}
+  section .inner{max-width:1400px;margin:0 auto}
+  .kicker{font-size:11px;letter-spacing:4px;color:var(--champagne);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  h1{font-weight:200;font-size:54px;letter-spacing:1px;margin:0 0 8px;line-height:1.05}
+  h1 em{font-style:italic;color:var(--champagne);font-family:Georgia,serif}
+  h2{font-weight:200;font-size:38px;letter-spacing:.5px;margin:0 0 8px;line-height:1.1}
+  h2 em{font-style:italic;font-family:Georgia,serif;color:var(--champagne)}
+  p.lead{color:#aaa;font-size:14px;line-height:1.7;max-width:720px;margin:0 0 24px}
+
+  .hero{padding:120px 32px 60px;background:radial-gradient(ellipse at 50% 20%,#1a1a1a 0%,#0a0a0a 60%);text-align:center;border-bottom:1px solid #1f1f1f}
+  .hero .h-brand{font-family:Georgia,serif;font-size:14px;letter-spacing:8px;color:#888;margin-bottom:24px}
+  .hero h1{font-size:64px;line-height:1}
+  .hero .h-sub{font-size:15px;color:#999;margin-top:24px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+  /* ======================================================
+     SCENE WRAPPER · ambiente "still life" premium
+  ====================================================== */
+  .scene{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 60px 120px rgba(0,0,0,.6);
+  }
+  .scene-marble{
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(255,255,255,.6) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(212,184,150,.3) 0%, transparent 60%),
+      linear-gradient(160deg, #f4ede0 0%, #e6d8c0 50%, #d4c4a8 100%);
+    min-height:720px;
+  }
+  .scene-warm{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255,235,210,.7) 0%, transparent 60%),
+      linear-gradient(180deg, #ede0c8 0%, #d4b896 100%);
+    min-height:780px;
+  }
+  .scene-noir{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(60,60,60,.8) 0%, transparent 60%),
+      linear-gradient(180deg, #1a1a1a 0%, #050505 100%);
+    min-height:780px;
+  }
+  .scene-grain{
+    position:absolute;inset:0;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")
+  }
+  .scene-light{
+    position:absolute;top:-20%;left:50%;width:80%;height:80%;
+    background:radial-gradient(circle, rgba(255,240,210,.5) 0%, transparent 60%);
+    transform:translateX(-50%);
+    pointer-events:none;
+    mix-blend-mode:screen
+  }
+  .scene-surface{
+    position:absolute;bottom:0;left:0;right:0;height:35%;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.18) 100%);
+    pointer-events:none
+  }
+
+  /* ======================================================
+     ESTUCHE 3D
+  ====================================================== */
+  .box-3d{
+    position:absolute;
+    transform-style:preserve-3d;
+    perspective:1400px;
+    perspective-origin:50% 30%
+  }
+  .box-3d .cube{
+    position:relative;
+    transform-style:preserve-3d;
+    transform:rotateX(-8deg) rotateY(-28deg);
+    transition:transform .8s
+  }
+  /* tamaño "real": 60mm x 60mm x 165mm → ratio 1:1:2.75 */
+  /* En pantalla: 220 x 220 x 600 (escalable) */
+  .face{position:absolute;background:#000;border:0.5px solid #1c1c1c;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+  .face.front{
+    width:220px;height:600px;
+    transform:translateZ(110px);
+    background:linear-gradient(135deg, #0c0c0c 0%, #000 50%, #050505 100%);
+  }
+  .face.right{
+    width:220px;height:600px;
+    left:0;top:0;
+    transform:rotateY(90deg) translateZ(110px);
+    background:linear-gradient(135deg, #0a0a0a 0%, #000 70%);
+  }
+  .face.top{
+    width:220px;height:220px;
+    left:0;top:0;
+    transform:rotateX(90deg) translateZ(0);transform-origin:top;
+    background:linear-gradient(180deg, #1c1c1c 0%, #0a0a0a 100%);
+  }
+  .face.left{
+    width:220px;height:600px;
+    left:0;top:0;
+    transform:rotateY(-90deg) translateZ(110px);
+    background:#000;
+  }
+  .face.bottom{
+    width:220px;height:220px;
+    left:0;top:0;
+    transform:rotateX(-90deg) translateZ(490px);transform-origin:bottom;
+    background:#000;
+  }
+  .face.back{
+    width:220px;height:600px;
+    left:0;top:0;
+    transform:rotateY(180deg) translateZ(110px);
+    background:#000;
+  }
+
+  /* contenido cara frontal */
+  .ff-marca{position:absolute;top:24px;left:20px;font-size:7px;letter-spacing:3px;color:#666;text-transform:uppercase;font-weight:500}
+  .ff-seal{position:absolute;top:20px;right:18px;width:54px;height:54px;border:1px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ff-seal::after{content:"";position:absolute;inset:4px;border:0.3px solid rgba(255,255,255,.4);border-radius:50%}
+  .ff-seal .e1{font-size:5px;letter-spacing:.8px;font-weight:700}
+  .ff-seal .e2{font-size:5px;letter-spacing:.8px;font-weight:700}
+  .ff-seal .div{width:14px;height:.5px;background:#fff;margin:2px 0;opacity:.5}
+  .ff-seal .e3{font-size:3.5px;letter-spacing:.5px;font-weight:600;color:#fff}
+  .ff-seal .e4{font-size:4px;letter-spacing:.5px;font-weight:700;color:#fff;margin-top:1px}
+  .ff-brand{position:absolute;top:180px;left:0;right:0;text-align:center;color:#fff}
+  .ff-brand .name{font-family:"Didot",Georgia,serif;font-weight:400;font-size:34px;letter-spacing:5px;line-height:1}
+  .ff-brand .line{font-size:6px;letter-spacing:5px;color:#bbb;margin-top:6px;font-weight:500}
+  .ff-bandera{position:absolute;left:50%;top:268px;transform:translateX(-50%);color:#fff;font-size:6px;letter-spacing:3px;padding:5px 10px;font-weight:700;border-top:0.5px solid rgba(255,255,255,.35);border-bottom:0.5px solid rgba(255,255,255,.35);white-space:nowrap}
+  .ff-dots{position:absolute;bottom:0;left:-10px;right:-10px;height:280px}
+  .ff-ml{position:absolute;bottom:50px;left:0;right:0;text-align:center;color:#fff;font-size:9px;letter-spacing:2px;font-weight:300}
+  .ff-bottom{position:absolute;bottom:30px;left:0;right:0;text-align:center;color:#fff;font-size:6px;letter-spacing:3px;text-transform:uppercase;font-weight:500}
+
+  /* contenido cara lateral A (right) */
+  .fl-titulo{position:absolute;top:30px;left:18px;font-size:6px;letter-spacing:2.5px;color:#fff;font-weight:700;text-transform:uppercase;opacity:.85}
+  .fl-h{position:absolute;top:48px;left:18px;right:18px;font-family:Georgia,serif;font-style:italic;font-weight:300;font-size:14px;line-height:1.15;color:#fff}
+  .fl-meta{position:absolute;top:110px;left:18px;right:18px;font-size:5px;letter-spacing:1px;color:#777;text-transform:uppercase;line-height:1.7}
+  .fl-hr{position:absolute;left:18px;width:20px;height:0.5px;background:rgba(255,255,255,.5)}
+  .fl-hr1{top:158px}
+  .fl-hr2{top:300px}
+  .fl-bullets{position:absolute;top:172px;left:18px;right:18px;font-size:7px;line-height:1.9;color:#eee;letter-spacing:.2px}
+  .fl-bullets b{color:#fff;font-weight:700;font-size:7.5px;display:inline-block;min-width:30px}
+  .fl-big{position:absolute;top:316px;left:18px;font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:300;color:#fff;line-height:1}
+  .fl-big-sub{position:absolute;top:360px;left:18px;font-size:6px;letter-spacing:1.8px;color:#fff;font-weight:700;text-transform:uppercase}
+  .fl-foot{position:absolute;bottom:24px;left:18px;right:18px;font-size:4.5px;letter-spacing:1.2px;color:#666;text-transform:uppercase;line-height:1.6}
+
+  /* cara top — solo logo chico */
+  .ft-logo{position:absolute;top:50%;left:0;right:0;text-align:center;transform:translateY(-50%);font-family:Georgia,serif;font-size:18px;letter-spacing:4px;color:#3a3a3a}
+
+  /* ======================================================
+     FRASCO 250ml — cilíndrico, vidrio negro
+  ====================================================== */
+  .bottle{
+    position:absolute;
+    width:200px;
+    height:380px;
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))
+  }
+  .bottle .cap{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:130px;height:60px;
+    background:
+      linear-gradient(180deg, #1a1a1a 0%, #050505 40%, #1c1c1c 100%);
+    border-radius:6px 6px 2px 2px;
+    box-shadow:
+      inset 4px 0 8px rgba(255,255,255,.05),
+      inset -4px 0 8px rgba(0,0,0,.4),
+      inset 0 -3px 5px rgba(0,0,0,.6),
+      0 2px 0 #0a0a0a;
+  }
+  .bottle .cap::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, #2a2a2a, #555 50%, #2a2a2a);border-radius:6px 6px 0 0;opacity:.6}
+  .bottle .cap::after{content:"";position:absolute;bottom:-3px;left:2px;right:2px;height:6px;background:#000;border-radius:0 0 4px 4px}
+  .bottle .neck{
+    position:absolute;top:54px;left:50%;transform:translateX(-50%);
+    width:90px;height:18px;
+    background:linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    box-shadow:inset 4px 0 6px rgba(255,255,255,.04),inset -4px 0 6px rgba(0,0,0,.5)
+  }
+  .bottle .body{
+    position:absolute;top:70px;left:0;right:0;bottom:0;
+    background:
+      linear-gradient(90deg,
+        #000 0%,
+        #1a1a1a 8%,
+        #2a2a2a 22%,
+        #404040 48%,
+        #2a2a2a 65%,
+        #1a1a1a 85%,
+        #000 100%);
+    border-radius:14px / 18px;
+    box-shadow:
+      inset 0 4px 12px rgba(0,0,0,.6),
+      inset 0 -8px 16px rgba(0,0,0,.7);
+    overflow:hidden;
+  }
+  .bottle .body::before{
+    content:"";position:absolute;left:14%;top:5%;width:8%;height:88%;
+    background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05) 60%, transparent);
+    border-radius:50%;filter:blur(1px);
+  }
+  .bottle .body::after{
+    content:"";position:absolute;right:18%;top:8%;width:5%;height:75%;
+    background:linear-gradient(180deg, rgba(255,255,255,.12), transparent);
+    border-radius:50%;filter:blur(1.5px);
+  }
+  /* etiqueta sobre el cuerpo del frasco */
+  .bottle .label{
+    position:absolute;top:35%;left:6%;right:6%;height:42%;
+    background:
+      linear-gradient(90deg,
+        #050505 0%,
+        #0c0c0c 10%,
+        #0f0f0f 30%,
+        #111 50%,
+        #0f0f0f 70%,
+        #0c0c0c 90%,
+        #050505 100%);
+    border-radius:4px;
+    box-shadow:0 0 0 .5px rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .bottle .label-content{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff
+  }
+  .bottle .label-content .name{font-family:Georgia,serif;font-size:22px;letter-spacing:4px;line-height:1}
+  .bottle .label-content .line{font-size:5px;letter-spacing:3px;color:#ccc;margin-top:4px}
+  .bottle .label-content .accent{font-size:5px;letter-spacing:2.5px;margin-top:8px;border-top:.4px solid rgba(255,255,255,.3);border-bottom:.4px solid rgba(255,255,255,.3);padding:3px 8px;font-weight:600}
+  .bottle .label-seal{position:absolute;top:6px;right:8px;width:30px;height:30px;border:.8px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .bottle .label-seal .s1{font-size:3px;letter-spacing:.4px;font-weight:700;color:#fff;line-height:1}
+  .bottle .label-seal .s2{font-size:3px;letter-spacing:.4px;font-weight:700;color:#fff;line-height:1.1}
+  .bottle .label-seal .sd{width:8px;height:.4px;background:#fff;margin:1.5px 0;opacity:.5}
+  .bottle .label-seal .s3{font-size:2.5px;letter-spacing:.3px;font-weight:600;color:#fff}
+  /* reflection on the surface below */
+  .bottle .reflection{
+    position:absolute;left:0;right:0;bottom:-90px;height:80px;
+    background:linear-gradient(180deg, rgba(0,0,0,.5), transparent);
+    transform:scaleY(-1);opacity:.35;
+    -webkit-mask-image:linear-gradient(180deg, #000, transparent);
+    mask-image:linear-gradient(180deg, #000, transparent);
+  }
+
+  /* sombra elíptica bajo el producto */
+  .shadow-disc{
+    position:absolute;
+    width:340px;height:60px;
+    border-radius:50%;
+    background:radial-gradient(ellipse, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 70%);
+    filter:blur(8px);
+    z-index:0
+  }
+
+  /* ======================================================
+     HOTSPOTS / labels
+  ====================================================== */
+  .hotspot{position:absolute;display:flex;align-items:center;gap:8px;z-index:10}
+  .hotspot .dot{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+  .hotspot .lbl{background:rgba(255,255,255,.95);color:#000;padding:5px 12px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;font-weight:600;white-space:nowrap}
+
+  /* ======================================================
+     GONDOLA · 3 productos
+  ====================================================== */
+  .gondola{display:flex;gap:60px;justify-content:center;padding:60px 0;align-items:flex-end;perspective:1600px}
+  .gondola .box-3d{position:relative}
+  .gondola .box-3d.center{transform:translateZ(80px)}
+  .gondola .box-3d.side .cube{transform:rotateX(-6deg) rotateY(-25deg);opacity:.85;filter:brightness(.85)}
+  .gondola .box-3d.center .cube{transform:rotateX(-6deg) rotateY(-15deg)}
+
+  /* ======================================================
+     LIFESTYLE · "en mano"
+  ====================================================== */
+  .lifestyle{
+    position:relative;min-height:680px;border-radius:18px;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 60% 40%, #f8efe0 0%, #d8c0a0 60%, #a08570 100%);
+    box-shadow:0 60px 120px rgba(0,0,0,.6)
+  }
+
+  /* CAPTION CARDS */
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .card{background:#181818;border:1px solid #262626;border-radius:14px;padding:24px}
+  .card h4{margin:0 0 10px;font-weight:600;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--champagne)}
+  .card p{color:#bbb;font-size:13px;line-height:1.7;margin:0}
+  .card p b{color:#fff}
+
+  .legend{position:absolute;bottom:24px;left:24px;color:rgba(0,0,0,.5);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:Georgia,serif;font-style:italic}
+  .legend.dark{color:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">ALTIÉR</div>
+  <a href="index.html" class="back">← Volver a propuesta completa</a>
+  <a href="#hero">Hero still life</a>
+  <a href="#estuche3d">Estuche 3D</a>
+  <a href="#frasco">Frasco solo</a>
+  <a href="#duo">Estuche + frasco</a>
+  <a href="#gondola">Góndola</a>
+</nav>
+
+<div class="hero">
+  <div class="h-brand">A · L · T · I · É · R</div>
+  <h1>Cómo se ve <em>en la vida real</em></h1>
+  <div class="h-sub">Mockups 3D fotorrealistas del nuevo packaging Dermodeluxe en escenarios editoriales. Construido con CSS · perspectiva real proporcional al estuche físico (60×60×165 mm).</div>
+</div>
+
+<!-- ======================================================
+     HERO · ESTUCHE + FRASCO en still life
+====================================================== -->
+<section id="hero">
+  <div class="inner">
+    <div class="kicker">01 · Still life editorial</div>
+    <h2>Estuche y frasco · <em>luz cálida tipo magazine</em></h2>
+    <p class="lead">Composición editorial tipo Vogue Beauty / Harper's Bazaar. Fondo champagne cálido, luz suave desde la izquierda, sombras blandas. El producto respira.</p>
+
+    <div class="scene scene-warm">
+      <div class="scene-light"></div>
+      <div class="scene-grain"></div>
+      <div class="scene-surface"></div>
+
+      <!-- sombra estuche -->
+      <div class="shadow-disc" style="left:36%;bottom:80px;width:280px"></div>
+      <!-- sombra frasco -->
+      <div class="shadow-disc" style="left:62%;bottom:90px;width:220px;height:40px"></div>
+
+      <!-- ESTUCHE 3D -->
+      <div class="box-3d" style="left:30%;bottom:120px">
+        <div class="cube">
+          <div class="face front">
+            <div class="ff-marca">DERMODELUXE</div>
+            <div class="ff-seal">
+              <div class="e1">EFICACIA</div>
+              <div class="e2">COMPROBADA</div>
+              <div class="div"></div>
+              <div class="e3">ESTUDIO</div>
+              <div class="e4">CLAIM®</div>
+            </div>
+            <div class="ff-brand">
+              <div class="name">ALTIÉR</div>
+              <div class="line">D E R M O D E L U X E</div>
+            </div>
+            <div class="ff-bandera">ACCIÓN ANTI-CELULITIS</div>
+            <svg class="ff-dots" viewBox="0 0 220 280" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="dh1" cx="20%" cy="90%" r="80%">
+                  <stop offset="0" stop-color="#E5007D" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#E5007D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="url(#dh1)">
+                <circle cx="30" cy="220" r="10"/><circle cx="60" cy="210" r="7"/><circle cx="90" cy="225" r="6"/>
+                <circle cx="50" cy="245" r="8"/><circle cx="80" cy="240" r="6"/><circle cx="115" cy="250" r="5"/>
+                <circle cx="20" cy="180" r="6"/><circle cx="55" cy="170" r="4"/><circle cx="100" cy="195" r="5"/>
+                <circle cx="140" cy="225" r="5"/><circle cx="170" cy="240" r="4"/>
+                <circle cx="195" cy="255" r="3"/>
+              </g>
+            </svg>
+            <div class="ff-ml">250 ml</div>
+            <div class="ff-bottom">EMULSIÓN CORPORAL</div>
+          </div>
+
+          <div class="face right">
+            <div class="fl-titulo">RESPALDO CLÍNICO</div>
+            <div class="fl-h">Acción visible<br>contra la <em style="font-style:italic">celulitis</em></div>
+            <div class="fl-meta">Estudio CLAIM®<br>Protocolo 0062-26-04E<br>3 sem · 15 voluntarias</div>
+            <div class="fl-hr fl-hr1"></div>
+            <div class="fl-bullets">
+              <b>74%</b> mejoría celulitis<br>
+              <b>+24%</b> densidad dérmica<br>
+              <b>+20%</b> hidratación<br>
+              <b>+10%</b> firmeza<br>
+              <b>+8%</b> elasticidad
+            </div>
+            <div class="fl-hr fl-hr2"></div>
+            <div class="fl-big">100<span style="font-size:18px">%</span></div>
+            <div class="fl-big-sub">PIEL MÁS SUAVE</div>
+            <div class="fl-foot">Cutometer® · Corneometer®<br>Ultrascan® · CLAIM®</div>
+          </div>
+
+          <div class="face top">
+            <div class="ft-logo">ALTIÉR</div>
+          </div>
+          <div class="face left"></div>
+          <div class="face bottom"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+
+      <!-- FRASCO -->
+      <div class="bottle" style="left:58%;bottom:130px">
+        <div class="cap"></div>
+        <div class="neck"></div>
+        <div class="body">
+          <div class="label">
+            <div class="label-seal">
+              <div class="s1">EFICACIA</div>
+              <div class="s2">COMPROBADA</div>
+              <div class="sd"></div>
+              <div class="s3">CLAIM®</div>
+            </div>
+            <div class="label-content">
+              <div class="name">ALTIÉR</div>
+              <div class="line">D E R M O D E L U X E</div>
+              <div class="accent">ACCIÓN ANTI-CELULITIS</div>
+            </div>
+          </div>
+        </div>
+        <div class="reflection"></div>
+      </div>
+
+      <div class="legend">ALTIÉR · DERMODELUXE · STILL LIFE EDITION</div>
+    </div>
+
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card">
+        <h4>Ambiente</h4>
+        <p>Fondo champagne cálido (#d4b896 a #f3ecdf) con luz desde arriba-izquierda. Inspirado en bodegones de prensa cosmética premium.</p>
+      </div>
+      <div class="card">
+        <h4>Composición</h4>
+        <p>Estuche 3/4 + frasco vertical. Regla de tercios: producto al centro/derecha, aire respirado a izquierda para copy.</p>
+      </div>
+      <div class="card">
+        <h4>Para qué sirve</h4>
+        <p>Pack shot principal para web, mailings, banners de campaña, catálogo mayorista, contratapas de revista.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     ESTUCHE 3D · solo, fondo mármol
+====================================================== -->
+<section id="estuche3d">
+  <div class="inner">
+    <div class="kicker">02 · Estuche 3D · vista 3/4</div>
+    <h2>Detalle del estuche · <em>3 caras visibles</em></h2>
+    <p class="lead">Se ven simultáneamente la cara frontal, lateral derecha (Variante A) y parte del top. Esta perspectiva es la "vista de catálogo" estándar.</p>
+
+    <div class="scene scene-marble" style="min-height:780px">
+      <div class="scene-light"></div>
+      <div class="scene-grain"></div>
+      <div class="scene-surface"></div>
+
+      <div class="shadow-disc" style="left:50%;transform:translateX(-50%);bottom:100px"></div>
+
+      <div class="box-3d" style="left:50%;transform:translateX(-50%);bottom:130px">
+        <div class="cube" style="transform:rotateX(-6deg) rotateY(-32deg)">
+          <div class="face front">
+            <div class="ff-marca">DERMODELUXE</div>
+            <div class="ff-seal">
+              <div class="e1">EFICACIA</div>
+              <div class="e2">COMPROBADA</div>
+              <div class="div"></div>
+              <div class="e3">ESTUDIO</div>
+              <div class="e4">CLAIM®</div>
+            </div>
+            <div class="ff-brand">
+              <div class="name">ALTIÉR</div>
+              <div class="line">D E R M O D E L U X E</div>
+            </div>
+            <div class="ff-bandera">ACCIÓN ANTI-CELULITIS</div>
+            <svg class="ff-dots" viewBox="0 0 220 280" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="dh2" cx="20%" cy="90%" r="80%">
+                  <stop offset="0" stop-color="#E5007D" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#E5007D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="url(#dh2)">
+                <circle cx="30" cy="220" r="10"/><circle cx="60" cy="210" r="7"/><circle cx="90" cy="225" r="6"/>
+                <circle cx="50" cy="245" r="8"/><circle cx="80" cy="240" r="6"/><circle cx="115" cy="250" r="5"/>
+                <circle cx="20" cy="180" r="6"/><circle cx="55" cy="170" r="4"/><circle cx="100" cy="195" r="5"/>
+                <circle cx="140" cy="225" r="5"/><circle cx="170" cy="240" r="4"/><circle cx="195" cy="255" r="3"/>
+              </g>
+            </svg>
+            <div class="ff-ml">250 ml</div>
+            <div class="ff-bottom">EMULSIÓN CORPORAL</div>
+          </div>
+
+          <div class="face right">
+            <div class="fl-titulo">RESPALDO CLÍNICO</div>
+            <div class="fl-h">Acción visible<br>contra la <em>celulitis</em></div>
+            <div class="fl-meta">Estudio CLAIM®<br>Protocolo 0062-26-04E<br>3 sem · 15 voluntarias</div>
+            <div class="fl-hr fl-hr1"></div>
+            <div class="fl-bullets">
+              <b>74%</b> mejoría celulitis<br>
+              <b>+24%</b> densidad dérmica<br>
+              <b>+20%</b> hidratación<br>
+              <b>+10%</b> firmeza<br>
+              <b>+8%</b> elasticidad
+            </div>
+            <div class="fl-hr fl-hr2"></div>
+            <div class="fl-big">100<span style="font-size:18px">%</span></div>
+            <div class="fl-big-sub">PIEL MÁS SUAVE</div>
+            <div class="fl-foot">Cutometer® · Corneometer®<br>Ultrascan® · CLAIM®</div>
+          </div>
+
+          <div class="face top">
+            <div class="ft-logo">ALTIÉR</div>
+          </div>
+          <div class="face left"></div>
+          <div class="face bottom"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+
+      <!-- hotspots -->
+      <div class="hotspot" style="top:18%;right:14%">
+        <div class="dot"></div>
+        <div class="lbl">Sello en laca sectorizada</div>
+      </div>
+      <div class="hotspot" style="top:42%;right:8%">
+        <div class="dot"></div>
+        <div class="lbl">Variante A · foco celulitis</div>
+      </div>
+      <div class="hotspot" style="bottom:32%;left:22%">
+        <div class="dot"></div>
+        <div class="lbl">Onda fucsia · laca brillo</div>
+      </div>
+
+      <div class="legend">VISTA 3/4 · CARAS FRONTAL + LATERAL A + SUPERIOR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FRASCO · solo, fondo noir
+====================================================== -->
+<section id="frasco">
+  <div class="inner">
+    <div class="kicker">03 · Frasco · vidrio negro</div>
+    <h2>Envase 250 ml · <em>luz dramática</em></h2>
+    <p class="lead">Frasco cilíndrico de vidrio negro mate (envase OMEGA 250 ml). Etiqueta en BOPP metalizado con impresión en negativo. Tapa negra. Reflejos sutiles a los costados.</p>
+
+    <div class="scene scene-noir" style="min-height:720px">
+      <div class="scene-light" style="background:radial-gradient(circle, rgba(255,255,255,.15) 0%, transparent 60%)"></div>
+      <div class="scene-surface"></div>
+
+      <div class="shadow-disc" style="left:50%;transform:translateX(-50%);bottom:80px;background:radial-gradient(ellipse, rgba(0,0,0,.7) 0%, transparent 70%)"></div>
+
+      <div class="bottle" style="left:50%;transform:translateX(-50%);bottom:90px">
+        <div class="cap"></div>
+        <div class="neck"></div>
+        <div class="body">
+          <div class="label">
+            <div class="label-seal">
+              <div class="s1">EFICACIA</div>
+              <div class="s2">COMPROBADA</div>
+              <div class="sd"></div>
+              <div class="s3">CLAIM®</div>
+            </div>
+            <div class="label-content">
+              <div class="name">ALTIÉR</div>
+              <div class="line">D E R M O D E L U X E</div>
+              <div class="accent">ACCIÓN ANTI-CELULITIS</div>
+            </div>
+          </div>
+        </div>
+        <div class="reflection"></div>
+      </div>
+
+      <div class="hotspot" style="top:14%;left:55%">
+        <div class="dot"></div>
+        <div class="lbl">Tapa negra mate</div>
+      </div>
+      <div class="hotspot" style="top:38%;right:18%">
+        <div class="dot"></div>
+        <div class="lbl">Reflejo de vidrio</div>
+      </div>
+      <div class="hotspot" style="top:52%;left:12%">
+        <div class="dot"></div>
+        <div class="lbl">Etiqueta en negativo</div>
+      </div>
+
+      <div class="legend dark">FRASCO OMEGA 250 ML · VIDRIO NEGRO MATE</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     ESTUCHE + FRASCO frente a frente (presentación)
+====================================================== -->
+<section id="duo">
+  <div class="inner">
+    <div class="kicker">04 · Presentación dúo</div>
+    <h2>Estuche abierto + frasco al frente</h2>
+    <p class="lead">Composición de e-commerce premium: estuche detrás (mostrando dorso/lateral) + frasco al frente. Es la foto que va al PDP (página de producto).</p>
+
+    <div class="scene scene-marble" style="min-height:780px">
+      <div class="scene-light"></div>
+      <div class="scene-grain"></div>
+      <div class="scene-surface"></div>
+
+      <div class="shadow-disc" style="left:38%;bottom:80px;width:280px"></div>
+      <div class="shadow-disc" style="left:55%;bottom:100px;width:200px;height:40px"></div>
+
+      <!-- estuche atrás -->
+      <div class="box-3d" style="left:30%;bottom:130px;transform:scale(.85)">
+        <div class="cube" style="transform:rotateX(-4deg) rotateY(20deg)">
+          <div class="face front">
+            <div class="ff-marca">DERMODELUXE</div>
+            <div class="ff-seal">
+              <div class="e1">EFICACIA</div>
+              <div class="e2">COMPROBADA</div>
+              <div class="div"></div>
+              <div class="e3">ESTUDIO</div>
+              <div class="e4">CLAIM®</div>
+            </div>
+            <div class="ff-brand">
+              <div class="name">ALTIÉR</div>
+              <div class="line">D E R M O D E L U X E</div>
+            </div>
+            <div class="ff-bandera">ACCIÓN ANTI-CELULITIS</div>
+            <svg class="ff-dots" viewBox="0 0 220 280" preserveAspectRatio="none">
+              <g fill="#E5007D" opacity=".85">
+                <circle cx="30" cy="220" r="10"/><circle cx="60" cy="210" r="7"/>
+                <circle cx="90" cy="225" r="6"/><circle cx="50" cy="245" r="8"/>
+                <circle cx="80" cy="240" r="6"/><circle cx="115" cy="250" r="5"/>
+              </g>
+            </svg>
+            <div class="ff-ml">250 ml</div>
+            <div class="ff-bottom">EMULSIÓN CORPORAL</div>
+          </div>
+          <div class="face right"></div>
+          <div class="face left">
+            <div class="fl-titulo">RESPALDO CLÍNICO</div>
+            <div class="fl-h">Acción visible<br>contra la <em>celulitis</em></div>
+            <div class="fl-bullets" style="top:140px">
+              <b>74%</b> mejoría celulitis<br>
+              <b>+24%</b> densidad dérmica<br>
+              <b>+20%</b> hidratación<br>
+              <b>+10%</b> firmeza
+            </div>
+          </div>
+          <div class="face top"><div class="ft-logo">ALTIÉR</div></div>
+          <div class="face bottom"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+
+      <!-- frasco delante -->
+      <div class="bottle" style="left:54%;bottom:140px">
+        <div class="cap"></div>
+        <div class="neck"></div>
+        <div class="body">
+          <div class="label">
+            <div class="label-seal">
+              <div class="s1">EFICACIA</div>
+              <div class="s2">COMPROBADA</div>
+              <div class="sd"></div>
+              <div class="s3">CLAIM®</div>
+            </div>
+            <div class="label-content">
+              <div class="name">ALTIÉR</div>
+              <div class="line">D E R M O D E L U X E</div>
+              <div class="accent">ACCIÓN ANTI-CELULITIS</div>
+            </div>
+          </div>
+        </div>
+        <div class="reflection"></div>
+      </div>
+
+      <div class="legend">CONFIGURACIÓN E-COMMERCE PDP</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     GONDOLA · 3 productos
+====================================================== -->
+<section id="gondola">
+  <div class="inner">
+    <div class="kicker">05 · Visión góndola</div>
+    <h2>Tres unidades · <em>cómo se ve en perfumería</em></h2>
+    <p class="lead">Tres estuches alineados, simulando exhibición en góndola o vitrina. Útil para presentar a distribuidores y para banners de "kit familiar".</p>
+
+    <div class="scene scene-marble" style="min-height:780px">
+      <div class="scene-light"></div>
+      <div class="scene-grain"></div>
+      <div class="scene-surface"></div>
+
+      <div class="shadow-disc" style="left:18%;bottom:90px;width:280px;opacity:.7"></div>
+      <div class="shadow-disc" style="left:40%;bottom:80px;width:320px"></div>
+      <div class="shadow-disc" style="left:64%;bottom:90px;width:280px;opacity:.7"></div>
+
+      <!-- estuche izquierda -->
+      <div class="box-3d" style="left:14%;bottom:140px;transform:scale(.82)">
+        <div class="cube" style="transform:rotateX(-6deg) rotateY(-18deg);filter:brightness(.88)">
+          <div class="face front">
+            <div class="ff-marca">DERMODELUXE</div>
+            <div class="ff-seal"><div class="e1">EFICACIA</div><div class="e2">COMPROBADA</div><div class="div"></div><div class="e3">ESTUDIO</div><div class="e4">CLAIM®</div></div>
+            <div class="ff-brand"><div class="name">ALTIÉR</div><div class="line">D E R M O D E L U X E</div></div>
+            <div class="ff-bandera">ACCIÓN ANTI-CELULITIS</div>
+            <svg class="ff-dots" viewBox="0 0 220 280" preserveAspectRatio="none"><g fill="#E5007D" opacity=".8"><circle cx="30" cy="220" r="10"/><circle cx="60" cy="210" r="7"/><circle cx="90" cy="225" r="6"/><circle cx="50" cy="245" r="8"/></g></svg>
+            <div class="ff-ml">250 ml</div>
+            <div class="ff-bottom">EMULSIÓN CORPORAL</div>
+          </div>
+          <div class="face right"><div class="fl-titulo">RESPALDO CLÍNICO</div><div class="fl-h">Acción<br>visible</div></div>
+          <div class="face top"><div class="ft-logo">ALTIÉR</div></div>
+          <div class="face left"></div><div class="face bottom"></div><div class="face back"></div>
+        </div>
+      </div>
+
+      <!-- estuche centro -->
+      <div class="box-3d" style="left:38%;bottom:150px">
+        <div class="cube" style="transform:rotateX(-6deg) rotateY(-22deg)">
+          <div class="face front">
+            <div class="ff-marca">DERMODELUXE</div>
+            <div class="ff-seal"><div class="e1">EFICACIA</div><div class="e2">COMPROBADA</div><div class="div"></div><div class="e3">ESTUDIO</div><div class="e4">CLAIM®</div></div>
+            <div class="ff-brand"><div class="name">ALTIÉR</div><div class="line">D E R M O D E L U X E</div></div>
+            <div class="ff-bandera">ACCIÓN ANTI-CELULITIS</div>
+            <svg class="ff-dots" viewBox="0 0 220 280" preserveAspectRatio="none">
+              <g fill="#E5007D" opacity=".9">
+                <circle cx="30" cy="220" r="10"/><circle cx="60" cy="210" r="7"/><circle cx="90" cy="225" r="6"/>
+                <circle cx="50" cy="245" r="8"/><circle cx="80" cy="240" r="6"/><circle cx="115" cy="250" r="5"/>
+                <circle cx="20" cy="180" r="6"/><circle cx="55" cy="170" r="4"/>
+              </g>
+            </svg>
+            <div class="ff-ml">250 ml</div>
+            <div class="ff-bottom">EMULSIÓN CORPORAL</div>
+          </div>
+          <div class="face right"><div class="fl-titulo">RESPALDO CLÍNICO</div></div>
+          <div class="face top"><div class="ft-logo">ALTIÉR</div></div>
+          <div class="face left"></div><div class="face bottom"></div><div class="face back"></div>
+        </div>
+      </div>
+
+      <!-- estuche derecha -->
+      <div class="box-3d" style="left:62%;bottom:140px;transform:scale(.82)">
+        <div class="cube" style="transform:rotateX(-6deg) rotateY(-26deg);filter:brightness(.88)">
+          <div class="face front">
+            <div class="ff-marca">DERMODELUXE</div>
+            <div class="ff-seal"><div class="e1">EFICACIA</div><div class="e2">COMPROBADA</div><div class="div"></div><div class="e3">ESTUDIO</div><div class="e4">CLAIM®</div></div>
+            <div class="ff-brand"><div class="name">ALTIÉR</div><div class="line">D E R M O D E L U X E</div></div>
+            <div class="ff-bandera">ACCIÓN ANTI-CELULITIS</div>
+            <svg class="ff-dots" viewBox="0 0 220 280" preserveAspectRatio="none"><g fill="#E5007D" opacity=".75"><circle cx="30" cy="220" r="10"/><circle cx="60" cy="210" r="7"/><circle cx="90" cy="225" r="6"/></g></svg>
+            <div class="ff-ml">250 ml</div>
+            <div class="ff-bottom">EMULSIÓN CORPORAL</div>
+          </div>
+          <div class="face right"><div class="fl-titulo">RESPALDO CLÍNICO</div></div>
+          <div class="face top"><div class="ft-logo">ALTIÉR</div></div>
+          <div class="face left"></div><div class="face bottom"></div><div class="face back"></div>
+        </div>
+      </div>
+
+      <div class="legend">EXHIBICIÓN GÓNDOLA · 3 UNIDADES</div>
+    </div>
+
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card">
+        <h4>Usos sugeridos</h4>
+        <p>Banner mayorista · Catálogo de distribución · Material POP "Kit de continuidad" · Comunicación en perfumerías premium.</p>
+      </div>
+      <div class="card">
+        <h4>Consistencia visual</h4>
+        <p>El sello blanco se lee igual de fuerte que el logo central. Al alinear 3 unidades se transforma en patrón — refuerza el respaldo CLAIM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     NOTA FINAL
+====================================================== -->
+<section style="background:#0a0a0a">
+  <div class="inner">
+    <div class="kicker">Nota técnica</div>
+    <h2>Estos mockups son <em>conceptuales</em></h2>
+    <p class="lead" style="max-width:880px">Construidos en CSS 3D + SVG para que puedas validar la dirección visual antes de invertir en fotos profesionales. Cuando definamos los detalles finales, podemos pasar este mismo briefing a un fotógrafo de producto (en Buenos Aires hay 2-3 estudios buenos: Pío Bosch, Yann Allegre, Estudio Sur). El resultado final con muestra física, luz real e iluminación profesional va a ser superior a estos mocks — pero esto comunica la idea al 90%.</p>
+
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card">
+        <h4>Qué SÍ comunican</h4>
+        <p>Proporciones · colores · jerarquía visual · ubicación del sello · cómo conviven estuche y frasco · sensación general premium.</p>
+      </div>
+      <div class="card">
+        <h4>Qué NO comunican</h4>
+        <p>Textura real del lacado mate · brillo verdadero de la laca sectorizada · refracción del vidrio · imperfecciones físicas que dan realismo.</p>
+      </div>
+      <div class="card">
+        <h4>Próximo paso</h4>
+        <p>1) Validar packaging con Freddy. 2) Imprimir 3 dummies físicos. 3) Sesión de fotos con producto real + modelo (si se quiere lifestyle).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:60px 32px;color:#555;font-size:11px;letter-spacing:2px;text-transform:uppercase">
+  ALTIÉR · Lab. Cosmetics by PCH · Mayo 2026 · Mockups conceptuales
+</div>
+
+</body>
+</html>

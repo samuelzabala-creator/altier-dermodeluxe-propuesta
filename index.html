@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ALTIÉR Dermodeluxe · Propuesta completa</title>
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --ink:#fff;
+    --fucsia:#E5007D;
+    --fucsia2:#FF1493;
+    --muted:#9b9b9b;
+    --line:#262626;
+    --beige:#f4f0e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0a0a0a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;scroll-behavior:smooth}
+  body{padding-top:64px}
+
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;height:64px;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid #1f1f1f;z-index:100;display:flex;align-items:center;padding:0 32px;gap:32px;overflow-x:auto}
+  .nav .logo{font-family:Georgia,serif;font-size:18px;letter-spacing:6px;color:#fff;font-weight:300}
+  .nav a{color:#999;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;font-weight:500}
+  .nav a:hover{color:#fff}
+  .nav a.hot{color:var(--fucsia2)}
+
+  /* SECTIONS */
+  section{padding:80px 32px;border-bottom:1px solid #161616}
+  section .inner{max-width:1400px;margin:0 auto}
+  .kicker{font-size:11px;letter-spacing:4px;color:var(--fucsia2);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  h1{font-weight:200;font-size:54px;letter-spacing:1px;margin:0 0 8px;line-height:1.05}
+  h1 em{font-style:italic;color:#fff;font-family:Georgia,serif}
+  h2{font-weight:200;font-size:42px;letter-spacing:.5px;margin:0 0 8px;line-height:1.1}
+  h2 em{font-style:italic;font-family:Georgia,serif;color:var(--fucsia2)}
+  h3{font-weight:400;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:48px 0 16px}
+  p.lead{color:#bbb;font-size:15px;line-height:1.7;max-width:780px;margin:0 0 24px}
+  .note{font-size:12px;color:#888;margin-top:12px;line-height:1.6}
+  .pill{display:inline-block;padding:4px 10px;border:1px solid #333;border-radius:999px;color:#aaa;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+
+  /* ---------- SELLOS GRANDES ---------- */
+  .sello-stage{background:linear-gradient(180deg,#0a0a0a 0%,#141414 100%);padding:80px 0;border-radius:16px;border:1px solid #1c1c1c;margin-top:24px}
+  .sello-row{display:flex;gap:80px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .sello-cell{text-align:center}
+  .sello-cell .lbl{margin-top:24px;font-size:11px;letter-spacing:2px;color:#888;text-transform:uppercase}
+
+  .seal{width:260px;height:260px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;font-family:"Helvetica Neue",Arial,sans-serif}
+  .seal.outline{background:transparent;color:#fff;border:1.5px solid #fff}
+  .seal.outline::after{content:"";position:absolute;inset:8px;border:0.5px solid rgba(255,255,255,.35);border-radius:50%;pointer-events:none}
+  .seal .ef{font-size:20px;font-weight:700;letter-spacing:3px;line-height:1}
+  .seal .co{font-size:20px;font-weight:700;letter-spacing:3px;line-height:1;margin-top:4px}
+  .seal .div{width:70px;height:1px;background:currentColor;margin:14px 0;opacity:.5}
+  .seal .sub1{font-size:10px;letter-spacing:2.5px;font-weight:500;text-transform:uppercase;line-height:1.2}
+  .seal .sub2{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-top:4px}
+  .seal .pct{font-family:Georgia,serif;font-style:italic;font-size:64px;font-weight:300;line-height:1;margin:8px 0 4px}
+  .seal .pct-sub{font-size:11px;letter-spacing:2px;font-weight:600;text-transform:uppercase}
+
+  /* Sello chico embebido (mismas proporciones) */
+  .seal.s-frame{width:140px;height:140px}
+  .seal.s-frame .ef,.seal.s-frame .co{font-size:11px;letter-spacing:1.8px}
+  .seal.s-frame .div{width:38px;margin:8px 0}
+  .seal.s-frame .sub1{font-size:6px;letter-spacing:1.4px}
+  .seal.s-frame .sub2{font-size:6.5px;letter-spacing:1.2px;margin-top:2px}
+  .seal.s-tag{width:88px;height:88px}
+  .seal.s-tag .ef,.seal.s-tag .co{font-size:7px;letter-spacing:1.2px}
+  .seal.s-tag .div{width:24px;margin:5px 0}
+  .seal.s-tag .sub1{font-size:4.5px;letter-spacing:.9px}
+  .seal.s-tag .sub2{font-size:5px;letter-spacing:.9px;margin-top:1.5px}
+
+  /* ---------- ESTUCHE FRONTAL FULLSCREEN ---------- */
+  .estuche-stage{display:flex;justify-content:center;align-items:flex-start;gap:80px;background:radial-gradient(ellipse at 50% 30%,#1a1a1a 0%,#0a0a0a 60%);padding:80px 40px;border-radius:16px;border:1px solid #1c1c1c;margin-top:24px;flex-wrap:wrap}
+  .estuche-frente{
+    width:480px;height:820px;background:#000;border-radius:10px;position:relative;overflow:hidden;
+    box-shadow:
+      0 60px 120px rgba(0,0,0,.6),
+      0 0 0 1px #2a2a2a,
+      inset 0 0 80px rgba(0,0,0,.4);
+  }
+  .estuche-frente .top-marca{position:absolute;top:34px;left:38px;font-size:10px;letter-spacing:5px;color:#666;text-transform:uppercase;font-weight:500}
+  .estuche-frente .seal-on{position:absolute;top:32px;right:32px}
+  .estuche-frente .brand{position:absolute;top:230px;left:0;right:0;text-align:center;color:#fff;z-index:2}
+  .estuche-frente .brand .name{font-family:"Didot","Bodoni 72",Georgia,serif;font-weight:400;font-size:82px;letter-spacing:10px;line-height:1}
+  .estuche-frente .brand .line{font-size:11px;letter-spacing:8px;color:#ccc;margin-top:14px;font-weight:500}
+  .estuche-frente .bandera{
+    position:absolute;left:50%;top:370px;transform:translateX(-50%);
+    color:#fff;font-size:11px;letter-spacing:5px;padding:9px 22px;text-transform:uppercase;font-weight:600;
+    border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);z-index:2;
+    white-space:nowrap
+  }
+  .estuche-frente .ml{position:absolute;bottom:90px;left:0;right:0;text-align:center;color:#fff;font-size:18px;letter-spacing:4px;font-weight:300;z-index:3}
+  .estuche-frente .bottom-line{position:absolute;bottom:50px;left:0;right:0;text-align:center;color:#fff;font-size:10px;letter-spacing:5px;text-transform:uppercase;font-weight:500;z-index:3}
+  .estuche-frente .dots{position:absolute;bottom:-40px;left:-60px;right:-60px;height:480px;z-index:1}
+
+  /* ---------- ESTUCHE LATERAL ---------- */
+  .estuche-lateral{
+    width:300px;height:820px;background:#000;border-radius:6px;position:relative;overflow:hidden;color:#fff;
+    box-shadow:
+      0 60px 120px rgba(0,0,0,.6),
+      0 0 0 1px #2a2a2a;
+    padding:40px 28px
+  }
+  .estuche-lateral .titulo{font-size:10px;letter-spacing:3.5px;color:#fff;font-weight:700;text-transform:uppercase;margin-bottom:18px;opacity:.8}
+  .estuche-lateral .h{font-family:Georgia,serif;font-weight:300;font-size:28px;letter-spacing:.5px;line-height:1.1;margin-bottom:24px}
+  .estuche-lateral .h em{font-style:italic}
+  .estuche-lateral .meta{font-size:8.5px;letter-spacing:1.6px;color:#888;text-transform:uppercase;line-height:1.7;margin-bottom:28px}
+  .estuche-lateral .hr{width:36px;height:1px;background:#fff;margin:24px 0;opacity:.6}
+  .estuche-lateral .bullets{font-size:12px;line-height:2;color:#eee;letter-spacing:.3px}
+  .estuche-lateral .bullets b{color:#fff;font-weight:700;letter-spacing:1px;font-size:13px;display:inline-block;min-width:46px}
+  .estuche-lateral .footer{font-size:8px;letter-spacing:1.8px;color:#666;text-transform:uppercase;line-height:1.7;margin-top:24px;font-weight:500}
+  .estuche-lateral .big{font-family:Georgia,serif;font-style:italic;font-size:64px;font-weight:300;color:#fff;line-height:1;margin:14px 0 4px}
+  .estuche-lateral .big-sub{font-size:10px;letter-spacing:2.5px;color:#fff;text-transform:uppercase;font-weight:700}
+
+  /* ---------- ETIQUETA ENVASE GRANDE ---------- */
+  .etiqueta-stage{background:radial-gradient(ellipse at 50% 30%,#1a1a1a 0%,#0a0a0a 60%);padding:80px 40px;border-radius:16px;border:1px solid #1c1c1c;margin-top:24px;display:flex;justify-content:center}
+  .etiqueta{
+    width:840px;height:360px;background:#000;border-radius:14px;position:relative;overflow:hidden;color:#fff;
+    box-shadow:0 60px 100px rgba(0,0,0,.55), 0 0 0 1px #2a2a2a;
+  }
+  .etiqueta .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+  .etiqueta .center .name{font-family:"Didot","Bodoni 72",Georgia,serif;font-weight:400;font-size:62px;letter-spacing:8px}
+  .etiqueta .center .line{font-size:11px;letter-spacing:6px;color:#ccc;margin-top:10px}
+  .etiqueta .center .accent{font-size:10px;letter-spacing:4px;color:#fff;margin-top:18px;font-weight:600;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);padding:6px 0;display:inline-block;padding-left:18px;padding-right:18px}
+  .etiqueta .seal-on{position:absolute;top:24px;right:24px}
+  .etiqueta .left-block{position:absolute;left:28px;top:28px;width:220px;font-size:9px;line-height:1.6;color:#aaa}
+  .etiqueta .left-block b{color:#fff;letter-spacing:2px;font-size:9px;display:block;margin-top:8px;margin-bottom:3px}
+  .etiqueta .right-block{position:absolute;right:28px;bottom:28px;font-size:9px;color:#aaa;letter-spacing:1px;text-align:right;line-height:1.6}
+  .etiqueta .dots-bg{position:absolute;left:-30px;bottom:-30px;width:240px;height:240px;opacity:.7}
+  .etiqueta .dots-bg2{position:absolute;right:-20px;top:-30px;width:180px;height:180px;opacity:.5}
+
+  /* ---------- POSTS REDES GRANDES ---------- */
+  .ig-stage{background:linear-gradient(180deg,#0a0a0a 0%,#141414 100%);padding:80px 40px;border-radius:16px;border:1px solid #1c1c1c;margin-top:24px}
+  .ig-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;justify-items:center;align-items:start}
+
+  .ig-square{
+    width:540px;height:540px;background:#000;border-radius:14px;position:relative;overflow:hidden;color:#fff;
+    box-shadow:0 40px 100px rgba(0,0,0,.55)
+  }
+  .ig-square .bg-dots{position:absolute;inset:0;opacity:.85}
+  .ig-square .content{position:relative;z-index:2;padding:50px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+  .ig-square .kicker{font-size:11px;letter-spacing:4px;color:#fff;font-weight:600;text-transform:uppercase}
+  .ig-square .title{font-family:"Didot","Bodoni 72",Georgia,serif;font-size:54px;font-weight:300;line-height:1.05;margin-top:14px;letter-spacing:.5px}
+  .ig-square .title em{font-style:italic}
+  .ig-square .stats{display:flex;gap:30px;margin-top:30px}
+  .ig-square .stat .num{font-family:Georgia,serif;font-style:italic;font-size:48px;color:#fff;line-height:1;font-weight:300}
+  .ig-square .stat .lbl{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#aaa;margin-top:6px;font-weight:500}
+  .ig-square .foot{font-size:10px;letter-spacing:3px;color:#fff;text-transform:uppercase}
+  .ig-square .brand{font-family:"Didot",Georgia,serif;font-size:28px;letter-spacing:6px}
+
+  .ig-story{
+    width:300px;height:534px;background:#000;border-radius:14px;position:relative;overflow:hidden;color:#fff;
+    box-shadow:0 40px 100px rgba(0,0,0,.55)
+  }
+  .ig-story .bg{position:absolute;inset:0}
+  .ig-story .c{position:relative;z-index:2;padding:40px 28px;height:100%;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+  .ig-story .k{font-size:9px;letter-spacing:3px;color:#fff;font-weight:600;text-transform:uppercase}
+  .ig-story .b{font-family:"Didot",Georgia,serif;font-size:30px;letter-spacing:6px;margin-top:18px}
+  .ig-story .h{font-family:Georgia,serif;font-size:24px;font-style:italic;font-weight:300;line-height:1.2;color:#fff;margin-top:24px}
+  .ig-story .pct{font-family:Georgia,serif;font-size:96px;font-style:italic;color:#fff;line-height:1;margin-top:20px;font-weight:300}
+  .ig-story .pl{font-size:11px;letter-spacing:2.5px;color:#fff;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .ig-story .fz{font-size:8px;letter-spacing:1.8px;color:#888;text-transform:uppercase;line-height:1.7}
+
+  /* COPY BOX */
+  .copy{background:#0e0e0e;border:1px dashed #3a3a3a;border-radius:10px;padding:24px 28px;color:#ddd;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.8;white-space:pre-wrap}
+  .copy .hl{color:#fff;background:rgba(255,255,255,.08);padding:0 4px;font-weight:700}
+
+  /* CARDS */
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .card{background:#181818;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card h4{margin:0 0 10px;font-weight:600;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#fff}
+  .card p{color:#bbb;font-size:13px;line-height:1.7;margin:0}
+  .card p b{color:#fff}
+
+  /* PR / EMAIL */
+  .doc{background:var(--beige);color:#1a1a1a;border-radius:14px;padding:48px 56px;font-family:Georgia,serif;font-size:14px;line-height:1.7;margin-top:24px;box-shadow:0 30px 80px rgba(0,0,0,.4);max-width:880px}
+  .doc h4{font-family:Georgia,serif;font-weight:400;font-size:32px;letter-spacing:.5px;margin:0 0 6px;line-height:1.15;color:#000}
+  .doc h4 em{color:var(--fucsia)}
+  .doc .meta{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:32px;border-bottom:1px solid #d0c8b8;padding-bottom:14px}
+  .doc p{margin:0 0 16px}
+  .doc p.dest{font-family:-apple-system,sans-serif;font-size:13px;color:#666;margin-bottom:24px}
+  .doc ul{margin:0 0 20px;padding-left:20px}
+  .doc ul li{margin-bottom:8px}
+  .doc .firma{margin-top:32px;font-style:italic;color:#444;font-size:13px}
+  .doc .logo-pr{font-family:Georgia,serif;font-size:24px;letter-spacing:6px;margin-bottom:32px;color:#000}
+
+  .doc-mail{background:#fff;color:#222;font-family:-apple-system,sans-serif;font-size:14px}
+  .doc-mail .head{background:#f7f7f7;padding:20px 32px;border-radius:14px 14px 0 0;border-bottom:1px solid #e5e5e5;margin:-48px -56px 32px}
+  .doc-mail .head div{font-size:13px;margin-bottom:4px;color:#555}
+  .doc-mail .head div b{color:#111;display:inline-block;width:60px;font-weight:600}
+  .doc-mail h4{font-family:-apple-system,sans-serif;font-weight:600;color:#111}
+  .doc-mail p{margin-bottom:14px}
+
+  /* HERO */
+  .hero{padding:140px 32px 80px;background:radial-gradient(ellipse at 50% 20%,#1a1a1a 0%,#0a0a0a 60%);text-align:center;border-bottom:1px solid #1f1f1f}
+  .hero .h-brand{font-family:Georgia,serif;font-size:14px;letter-spacing:8px;color:#888;margin-bottom:24px}
+  .hero h1{font-size:72px;line-height:1}
+  .hero .h-sub{font-size:16px;color:#aaa;margin-top:24px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">ALTIÉR</div>
+  <a href="realista.html" style="color:#FFD700">★ Ver mockup realista</a>
+  <a href="#sello" class="hot">Sello</a>
+  <a href="#estuche">Estuche frente</a>
+  <a href="#lateral">Lateral · Variante A</a>
+  <a href="#etiqueta">Etiqueta envase</a>
+  <a href="#redes">Redes / Stories</a>
+  <a href="#prensa">Comunicado prensa</a>
+  <a href="#mail">Mail mayorista</a>
+  <a href="#copy">Copy + specs</a>
+</nav>
+
+<div class="hero">
+  <div class="h-brand">A · L · T · I · É · R</div>
+  <h1>Eficacia <em>comprobada</em></h1>
+  <div class="h-sub">Propuesta visual completa para Dermodeluxe con respaldo del estudio clínico CLAIM® (Protocolo 0062-26-04E MOD1, mayo 2026). Foco: <b style="color:#fff">acción anti-celulitis</b>.</div>
+</div>
+
+<!-- ============== SELLO ============== -->
+<section id="sello">
+  <div class="inner">
+    <div class="kicker">01 · Sello principal</div>
+    <h2>Outline blanco sobre negro <em>(spot UV / laca sectorizada)</em></h2>
+    <p class="lead">Diseñado para imprimir en <b>laca sectorizada</b> sobre el lacado negro mate del estuche. El sello no lleva color: queda en relieve brillante sobre el negro mate. Efecto premium tipo "spot UV". Misma técnica del fucsia actual.</p>
+
+    <div class="sello-stage">
+      <div class="sello-row">
+        <div class="sello-cell">
+          <div class="seal outline">
+            <div class="ef">EFICACIA</div>
+            <div class="co">COMPROBADA</div>
+            <div class="div"></div>
+            <div class="sub1">ESTUDIO CLÍNICO</div>
+            <div class="sub2">CLAIM®</div>
+          </div>
+          <div class="lbl">Principal · 22 mm en estuche</div>
+        </div>
+
+        <div class="sello-cell">
+          <div class="seal outline">
+            <div class="pct">100<span style="font-size:32px">%</span></div>
+            <div class="pct-sub">PIEL MÁS SUAVE</div>
+            <div class="div"></div>
+            <div class="sub1">ESTUDIO CLAIM®</div>
+          </div>
+          <div class="lbl">Headline · dato más fuerte</div>
+        </div>
+
+        <div class="sello-cell">
+          <div class="seal outline">
+            <div class="pct">74<span style="font-size:32px">%</span></div>
+            <div class="pct-sub">MEJORÓ LA CELULITIS</div>
+            <div class="div"></div>
+            <div class="sub1">ESTUDIO CLAIM®</div>
+          </div>
+          <div class="lbl">Versión "anti-celulitis"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ESTUCHE FRENTE ============== -->
+<section id="estuche">
+  <div class="inner">
+    <div class="kicker">02 · Estuche · cara frontal</div>
+    <h2>Sello superior derecho · <em>anti-celulitis</em> como bandera</h2>
+    <p class="lead">El sello va arriba a la derecha, sin pisar el logo central. Bandera "ACCIÓN ANTI-CELULITIS" entre líneas horizontales debajo del logotipo (jerarquía clara: marca → claim → producto).</p>
+
+    <div class="estuche-stage">
+      <div class="estuche-frente">
+        <div class="top-marca">DERMODELUXE</div>
+        <div class="seal-on">
+          <div class="seal outline s-frame">
+            <div class="ef">EFICACIA</div>
+            <div class="co">COMPROBADA</div>
+            <div class="div"></div>
+            <div class="sub1">ESTUDIO</div>
+            <div class="sub2">CLAIM®</div>
+          </div>
+        </div>
+        <div class="brand">
+          <div class="name">ALTIÉR</div>
+          <div class="line">D E R M O D E L U X E</div>
+        </div>
+        <div class="bandera">ACCIÓN ANTI-CELULITIS</div>
+
+        <svg class="dots" viewBox="0 0 480 480" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="dg" cx="25%" cy="80%" r="70%">
+              <stop offset="0" stop-color="#E5007D" stop-opacity=".95"/>
+              <stop offset=".6" stop-color="#E5007D" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#E5007D" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g fill="url(#dg)">
+            <circle cx="70" cy="380" r="16"/><circle cx="120" cy="360" r="12"/><circle cx="170" cy="385" r="10"/>
+            <circle cx="95" cy="420" r="14"/><circle cx="150" cy="415" r="10"/><circle cx="200" cy="430" r="8"/>
+            <circle cx="60" cy="330" r="12"/><circle cx="110" cy="310" r="8"/><circle cx="160" cy="335" r="9"/>
+            <circle cx="220" cy="395" r="10"/><circle cx="260" cy="415" r="8"/><circle cx="300" cy="430" r="6"/>
+            <circle cx="350" cy="420" r="7"/><circle cx="395" cy="435" r="5"/>
+            <circle cx="40" cy="280" r="9"/><circle cx="80" cy="260" r="6"/>
+            <circle cx="180" cy="290" r="7"/><circle cx="240" cy="350" r="8"/>
+            <circle cx="320" cy="380" r="6"/><circle cx="380" cy="395" r="5"/>
+          </g>
+        </svg>
+
+        <div class="ml">250 ml ⦁ 8.45 fl.oz</div>
+        <div class="bottom-line">EMULSIÓN CORPORAL</div>
+      </div>
+
+      <div style="max-width:380px">
+        <h3 style="margin-top:0">Detalles que marcamos</h3>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Posición del sello</h4>
+          <p>Arriba derecha · 22 mm de diámetro · separación 12 mm del borde superior y derecho.</p>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Bandera anti-celulitis</h4>
+          <p>Centrada bajo el logotipo, entre dos líneas horizontales finas (0.5 pt). Tipografía Helvetica Bold, 14 pt, tracking +500.</p>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Laca sectorizada</h4>
+          <p>Aplicar laca sobre: logo ALTIÉR, sello completo y bandera anti-celulitis. La onda fucsia es la guía actual de laca — se mantiene.</p>
+        </div>
+        <div class="card">
+          <h4>Lo que NO se toca</h4>
+          <p>Code barras, INCI, registro ANMAT, contenido neto, lote, vencimiento, datos del titular. Se reubican respetando el rediseño.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ESTUCHE LATERAL VARIANTE A ============== -->
+<section id="lateral">
+  <div class="inner">
+    <div class="kicker">03 · Estuche · cara lateral (Variante A · aprobada)</div>
+    <h2>Foco celulitis arriba · <em>100% suavidad</em> abajo</h2>
+    <p class="lead">Esta cara lateral aprovecha el espacio del degradé fucsia. Estructura: claim de celulitis arriba → bullets instrumentales en el medio → sello emocional abajo.</p>
+
+    <div class="estuche-stage" style="align-items:center">
+      <div class="estuche-lateral">
+        <div class="titulo">RESPALDO CLÍNICO</div>
+        <div class="h">Acción visible<br>contra la <em>celulitis</em></div>
+        <div class="meta">Estudio clínico CLAIM®<br>Protocolo 0062-26-04E<br>3 semanas · 15 voluntarias</div>
+
+        <div class="hr"></div>
+
+        <div class="bullets">
+          <b>74%</b> notó mejoría en la celulitis<br>
+          <b>+24%</b> densidad dérmica<br>
+          <b>+20%</b> hidratación<br>
+          <b>+10%</b> firmeza<br>
+          <b>+8%</b> elasticidad
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="big">100%</div>
+        <div class="big-sub">PIEL MÁS SUAVE</div>
+
+        <div class="footer">Evaluado por bioingeniería<br>no invasiva in vivo<br>Cutometer® · Corneometer® · Ultrascan®</div>
+      </div>
+
+      <div style="max-width:380px">
+        <h3 style="margin-top:0">Notas de impresión</h3>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Aplicar laca a:</h4>
+          <p>• Los porcentajes en negrita ( <b>74%</b>, <b>+24%</b>, etc.)<br>• El "100%" gigante final<br>• El título principal "Acción visible contra la celulitis"</p>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Tipografías</h4>
+          <p>Título: Didot / Bodoni · 28 pt italic.<br>Bullets: Helvetica Light 12 pt.<br>Números destacados: Helvetica Bold 13 pt.<br>"100%" final: Didot italic 64 pt.</p>
+        </div>
+        <div class="card">
+          <h4>Por qué funciona</h4>
+          <p>Arranca emocional (celulitis), prueba con datos (instrumentales), y cierra con la frase más rotunda del estudio (100% suavidad). Cuenta una historia de 5 segundos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ETIQUETA ENVASE ============== -->
+<section id="etiqueta">
+  <div class="inner">
+    <div class="kicker">04 · Etiqueta · envase de vidrio 250 ml</div>
+    <h2>Misma firma, formato horizontal</h2>
+    <p class="lead">Sello más chico (15 mm) arriba a la derecha. Bandera anti-celulitis bajo la marca. Bloques de info (beneficios / modo de uso / contenido neto) en los extremos.</p>
+
+    <div class="etiqueta-stage">
+      <div class="etiqueta">
+        <div class="left-block">
+          <b>BENEFICIOS</b>
+          Acción anti-celulitis. Mejora la firmeza, la elasticidad, la hidratación y la apariencia general de la piel.
+          <b>MODO DE USO</b>
+          Aplicar 2 veces al día sobre piel limpia, en glúteos, abdomen, caderas. Masajear con movimientos circulares ascendentes.
+        </div>
+
+        <div class="seal-on">
+          <div class="seal outline s-tag">
+            <div class="ef">EFICACIA</div>
+            <div class="co">COMPROBADA</div>
+            <div class="div"></div>
+            <div class="sub1">ESTUDIO</div>
+            <div class="sub2">CLAIM®</div>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="name">ALTIÉR</div>
+          <div class="line">D E R M O D E L U X E</div>
+          <div class="accent">ACCIÓN ANTI-CELULITIS</div>
+        </div>
+
+        <div class="right-block">
+          Industria Argentina<br>
+          Cont. neto 250 ml<br>
+          Emulsión Corporal
+        </div>
+
+        <svg class="dots-bg" viewBox="0 0 240 240" preserveAspectRatio="none">
+          <g fill="#E5007D" opacity=".7">
+            <circle cx="30" cy="180" r="9"/><circle cx="70" cy="170" r="6"/><circle cx="55" cy="210" r="7"/>
+            <circle cx="100" cy="195" r="5"/><circle cx="130" cy="215" r="4"/>
+            <circle cx="20" cy="140" r="5"/><circle cx="80" cy="220" r="4"/>
+          </g>
+        </svg>
+        <svg class="dots-bg2" viewBox="0 0 180 180" preserveAspectRatio="none">
+          <g fill="#E5007D" opacity=".4">
+            <circle cx="140" cy="40" r="6"/><circle cx="160" cy="70" r="4"/><circle cx="120" cy="60" r="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== REDES ============== -->
+<section id="redes">
+  <div class="inner">
+    <div class="kicker">05 · Comunicación digital</div>
+    <h2>Posts feed + stories <em>de impacto</em></h2>
+    <p class="lead">3 piezas listas para Instagram/web. Mismo lenguaje visual del estuche (negro mate · sello blanco · datos como héroe).</p>
+
+    <div class="ig-stage">
+      <div class="ig-grid">
+
+        <div>
+          <div class="ig-square">
+            <svg class="bg-dots" viewBox="0 0 540 540" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="ig1" cx="85%" cy="110%" r="80%">
+                  <stop offset="0" stop-color="#E5007D" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#E5007D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="url(#ig1)">
+                <circle cx="380" cy="440" r="20"/><circle cx="430" cy="420" r="16"/>
+                <circle cx="410" cy="480" r="14"/><circle cx="470" cy="460" r="12"/>
+                <circle cx="350" cy="490" r="11"/><circle cx="500" cy="500" r="10"/>
+                <circle cx="320" cy="430" r="13"/><circle cx="380" cy="510" r="9"/>
+                <circle cx="450" cy="510" r="8"/>
+              </g>
+            </svg>
+            <div class="content">
+              <div>
+                <div class="kicker">RESULTADO CLÍNICO · CLAIM®</div>
+                <div class="title">El <em>74%</em> notó<br>mejoría en la<br>celulitis</div>
+                <div class="stats">
+                  <div class="stat">
+                    <div class="num">+24<span style="font-size:24px">%</span></div>
+                    <div class="lbl">DENSIDAD<br>DÉRMICA</div>
+                  </div>
+                  <div class="stat">
+                    <div class="num">+20<span style="font-size:24px">%</span></div>
+                    <div class="lbl">HIDRATACIÓN</div>
+                  </div>
+                  <div class="stat">
+                    <div class="num">100<span style="font-size:24px">%</span></div>
+                    <div class="lbl">PIEL MÁS<br>SUAVE</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end">
+                <div class="brand">ALTIÉR</div>
+                <div class="foot">EFICACIA COMPROBADA</div>
+              </div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:14px;text-align:center"><b style="color:#fff">Post 1 · Feed cuadrado</b> · Headline celulitis + 3 datos</div>
+        </div>
+
+        <div>
+          <div class="ig-square">
+            <svg class="bg-dots" viewBox="0 0 540 540" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="ig2" cx="10%" cy="-10%" r="80%">
+                  <stop offset="0" stop-color="#E5007D" stop-opacity=".7"/>
+                  <stop offset="1" stop-color="#E5007D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="540" height="540" fill="url(#ig2)"/>
+            </svg>
+            <div class="content">
+              <div>
+                <div class="kicker">3 SEMANAS · 15 VOLUNTARIAS</div>
+                <div class="title">100% notó<br><em>la piel<br>más suave</em></div>
+                <div style="margin-top:24px;font-size:13px;color:#aaa;line-height:1.6;max-width:380px">Estudio clínico instrumental in vivo · Protocolo CLAIM® 0062-26-04E. Resultados sostenidos en el 100% de las panelistas evaluadas.</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end">
+                <div class="brand">ALTIÉR</div>
+                <div class="foot">DERMODELUXE</div>
+              </div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:14px;text-align:center"><b style="color:#fff">Post 2 · Feed cuadrado</b> · Headline emocional · 100% suavidad</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:60px;display:flex;justify-content:center;gap:60px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <div class="ig-story">
+            <svg class="bg" viewBox="0 0 300 534" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="st1" cx="50%" cy="110%" r="80%">
+                  <stop offset="0" stop-color="#E5007D" stop-opacity=".75"/>
+                  <stop offset="1" stop-color="#E5007D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="534" fill="url(#st1)"/>
+            </svg>
+            <div class="c">
+              <div>
+                <div class="k">EFICACIA COMPROBADA</div>
+                <div class="b">ALTIÉR</div>
+              </div>
+              <div>
+                <div class="h">Tu piel después<br>de 3 semanas de<br><em>Dermodeluxe</em></div>
+                <div class="pct">74<span style="font-size:48px">%</span></div>
+                <div class="pl">notó mejoría<br>en la celulitis</div>
+              </div>
+              <div class="fz">Estudio clínico CLAIM®<br>Protocolo 0062-26-04E · 2026</div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:14px;text-align:center"><b style="color:#fff">Story IG vertical</b> · Para destacados "Eficacia"</div>
+        </div>
+
+        <div style="max-width:380px;color:#bbb;font-size:13px;line-height:1.7">
+          <h3 style="margin-top:0">Carrousel sugerido (5 slides)</h3>
+          <div class="card" style="margin-bottom:10px"><p><b style="color:#fff">Slide 1</b> · Hero "El 74% notó mejoría en la celulitis"</p></div>
+          <div class="card" style="margin-bottom:10px"><p><b style="color:#fff">Slide 2</b> · "+24% densidad dérmica" · explicación 1 línea</p></div>
+          <div class="card" style="margin-bottom:10px"><p><b style="color:#fff">Slide 3</b> · "+20% hidratación cutánea" · qué significa</p></div>
+          <div class="card" style="margin-bottom:10px"><p><b style="color:#fff">Slide 4</b> · "100% piel más suave" · testimonio</p></div>
+          <div class="card"><p><b style="color:#fff">Slide 5</b> · CTA · "Descubrí Dermodeluxe" + link bio</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== COMUNICADO DE PRENSA ============== -->
+<section id="prensa">
+  <div class="inner">
+    <div class="kicker">06 · Comunicado de prensa</div>
+    <h2>Para revistas, dermatólogas, prensa de belleza</h2>
+    <p class="lead">Tono editorial, datos como protagonistas, narrativa de marca. Pensado para revistas tipo Para Ti, Caras, Ohlalá, blogs de skincare, dermatólogas con presencia digital.</p>
+
+    <div class="doc">
+      <div class="logo-pr">ALTIÉR</div>
+      <div class="meta">COMUNICADO DE PRENSA · MAYO 2026 · DISTRIBUCIÓN INMEDIATA</div>
+
+      <h4>ALTIÉR Dermodeluxe obtiene <em>respaldo clínico</em> contra la celulitis: 74% de mejoría comprobada en 3 semanas.</h4>
+
+      <p style="font-family:-apple-system,sans-serif;color:#666;font-size:13px;margin-top:20px;margin-bottom:28px"><b>Buenos Aires, mayo de 2026 —</b></p>
+
+      <p>ALTIÉR, la línea premium de cosmética corporal de EFE Empre, anuncia los resultados del estudio clínico de eficacia realizado por el grupo CLAIM® sobre su emulsión corporal <em>Dermodeluxe</em>. Tras 3 semanas de uso controlado, el 74% de las panelistas evaluadas reportó mejoría visible en la apariencia de la celulitis.</p>
+
+      <p>El estudio, identificado bajo el Protocolo 0062-26-04E MOD1 y dirigido por la Dra. Silvia H. Pérez Damonte (MN 11332), se llevó a cabo sobre 15 voluntarias entre 16 y 53 años con manifestaciones de celulitis, estrías y flacidez en zonas corporales. Las mediciones se realizaron mediante técnicas de bioingeniería no invasiva con instrumental dermatológico de referencia: Cutometer® MPA 580, Corneometer® CM 825 y Ultrascan UC 22®.</p>
+
+      <p><b>Los resultados instrumentales mostraron significancia estadística en el 100% de las panelistas:</b></p>
+
+      <ul>
+        <li><b>+24%</b> de aumento en la densidad dérmica.</li>
+        <li><b>+20%</b> de incremento en la hidratación cutánea.</li>
+        <li><b>+10%</b> de mejora en la firmeza.</li>
+        <li><b>+8%</b> de mejora en la elasticidad.</li>
+      </ul>
+
+      <p>En las autoevaluaciones realizadas al cierre del estudio, el <em>100% de las usuarias percibió la piel más suave</em>, el 80% notó mejoría general en el aspecto de la piel y el 74% percibió mejoría específica en la apariencia de la celulitis.</p>
+
+      <p>"Para ALTIÉR es fundamental que cada producto que llega a la consumidora esté respaldado por evidencia científica. Dermodeluxe no es una promesa: es un resultado medido en laboratorio", afirma Lara Grabinski, representante de la marca.</p>
+
+      <p><b>Sobre Dermodeluxe:</b> emulsión corporal con fórmula avanzada de acción anti-celulitis, desarrollada y elaborada en Argentina por Laboratorios Victoria S.A.I.C. Se aplica dos veces al día sobre glúteos, abdomen y caderas, con masaje circular ascendente. Presentación de 250 ml.</p>
+
+      <p><b>Sobre CLAIM®:</b> organización de investigación por contrato (CRO) especializada en estudios de eficacia y tolerancia cosmética, con sede en CABA. Sus protocolos cumplen con las normas ICH-GCP, Declaración de Helsinki, ISO 14155:2020 e ISO 17025:2005.</p>
+
+      <p class="firma">— Prensa ALTIÉR · prensa@altierbeauty.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MAIL MAYORISTA ============== -->
+<section id="mail">
+  <div class="inner">
+    <div class="kicker">07 · Mail al canal mayorista</div>
+    <h2>Tono comercial · para distribuidores y perfumerías</h2>
+    <p class="lead">Foco en argumento de venta: producto premium con respaldo científico inédito en su segmento. Mail corto, accionable, con CTA claro.</p>
+
+    <div class="doc doc-mail">
+      <div class="head">
+        <div><b>De:</b> Comercial ALTIÉR &lt;comercial@altierbeauty.com&gt;</div>
+        <div><b>Para:</b> [Distribuidor / Perfumería]</div>
+        <div><b>Asunto:</b> Dermodeluxe ya tiene respaldo clínico — material y nuevo argumento de venta</div>
+      </div>
+
+      <h4 style="margin-top:0">Hola [nombre],</h4>
+
+      <p>Te escribo con una novedad fuerte para tus clientas de <b>ALTIÉR Dermodeluxe</b>.</p>
+
+      <p>Acabamos de finalizar un estudio clínico de eficacia con el grupo <b>CLAIM®</b> — la CRO de referencia en testeos cosméticos en Argentina — y los resultados nos posicionan en un nivel que pocos productos del segmento corporal pueden mostrar:</p>
+
+      <ul>
+        <li><b>74%</b> de las usuarias notó mejoría en la celulitis tras 3 semanas.</li>
+        <li><b>100%</b> percibió la piel más suave.</li>
+        <li><b>+24%</b> de densidad dérmica medido instrumentalmente.</li>
+        <li><b>+20%</b> de hidratación cutánea.</li>
+        <li>Mejoras instrumentales sostenidas en el <b>100% de las panelistas</b> (significancia estadística p&lt;0.01).</li>
+      </ul>
+
+      <p>Esto es <b>"eficacia comprobada" en serio</b> — con protocolo, instrumental dermatológico y respaldo de la directora científica Dra. Silvia Pérez Damonte (MN 11332).</p>
+
+      <p><b>Qué cambia para vos como canal:</b></p>
+      <ul>
+        <li>Nuevo packaging con sello "Eficacia Comprobada · Estudio Clínico CLAIM®" desde [fecha].</li>
+        <li>Material POP en preparación: tarjetones para mostrador, banner roll-up, separadores de góndola.</li>
+        <li>Kit digital para que repostees en tus redes (posts feed + stories + reel).</li>
+        <li>Argumentario de venta para tus vendedoras con preguntas frecuentes.</li>
+      </ul>
+
+      <p>Te paso adjunto el resumen ejecutivo del estudio (1 página) y el comunicado de prensa por si querés moverlo en tu zona. Si querés que te coordine una <b>charla técnica de 20 minutos con tu equipo</b> sobre el respaldo del estudio, agendamos cuando te quede.</p>
+
+      <p>Para pedidos del nuevo lote con packaging actualizado, respondé este mail o llamame al [tel].</p>
+
+      <p style="margin-top:28px">Abrazo,<br>
+      <b>[Nombre]</b><br>
+      Comercial · ALTIÉR Beauty<br>
+      [+54 9 11 ...] · comercial@altierbeauty.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== COPY + SPECS ============== -->
+<section id="copy">
+  <div class="inner">
+    <div class="kicker">08 · Copy exacto + especificaciones técnicas</div>
+    <h2>Listo para pasar a Freddy</h2>
+
+    <h3>Sello principal</h3>
+    <div class="copy">EFICACIA COMPROBADA
+─────────
+ESTUDIO CLÍNICO
+CLAIM®</div>
+
+    <h3>Frente del estuche · bandera bajo el logo</h3>
+    <div class="copy">ALTIÉR
+DERMODELUXE
+<span class="hl">ACCIÓN ANTI-CELULITIS</span>
+EMULSIÓN CORPORAL · 250 ML</div>
+
+    <h3>Cara lateral · Variante A (aprobada)</h3>
+    <div class="copy">RESPALDO CLÍNICO
+
+Acción visible contra la <span class="hl">celulitis</span>.
+
+Estudio clínico CLAIM®
+Protocolo 0062-26-04E
+3 semanas · 15 voluntarias
+
+· 74% notó mejoría en la celulitis
+· +24% densidad dérmica
+· +20% hidratación
+· +10% firmeza
+· +8% elasticidad
+
+<span class="hl">100% de las usuarias notó la piel más suave.</span>
+
+Evaluado por bioingeniería no invasiva in vivo
+Cutometer® · Corneometer® · Ultrascan®</div>
+
+    <h3>Cara trasera · texto descriptivo (reemplaza al actual)</h3>
+    <div class="copy">ALTIÉR DERMODELUXE es una emulsión corporal de acción anti-celulitis con respaldo clínico. Su fórmula avanzada actúa sobre la firmeza, la elasticidad y la apariencia general de la piel, mejorando la microcirculación cutánea y la calidad del tejido.
+
+<span class="hl">Eficacia comprobada</span> mediante estudio clínico instrumental in vivo realizado por CLAIM® (Protocolo 0062-26-04E MOD1, 2026).
+
+MODO DE USO
+Aplicar 2 veces al día sobre piel limpia y seca en glúteos, abdomen, caderas y zona de mamas. Masajear con movimientos circulares y ascendentes hasta su total absorción.
+
+PRECAUCIONES
+Uso externo. Evitar el contacto con los ojos. Mantener fuera del alcance de niños. Suspender el uso ante la aparición de irritación.</div>
+
+    <h3>Etiqueta envase 250 ml</h3>
+    <div class="copy">[Frente]
+ALTIÉR
+DERMODELUXE
+ACCIÓN ANTI-CELULITIS
+Cont. neto 250 ml · Emulsión Corporal
+Industria Argentina
+
+[Sello arriba derecha]
+EFICACIA COMPROBADA
+ESTUDIO CLAIM®</div>
+
+    <h3>Redes · headlines listos</h3>
+    <div class="copy">PRIMARIO (celulitis):
+"El 74% notó mejoría en la celulitis."
+Estudio clínico CLAIM® · 3 semanas
+
+SECUNDARIO (suavidad):
+"100% notó la piel más suave."
+Estudio clínico CLAIM® · 15 voluntarias
+
+TERCIARIO (ciencia):
+"+24% densidad dérmica en 3 semanas."
+Medido con Ultrascan UC22®</div>
+
+    <h2 style="margin-top:80px">Especificaciones de impresión</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card">
+        <h4>Colores</h4>
+        <p>
+          Tinta: <b>black process 100%</b> (negro mate).<br>
+          Sin tintas adicionales.<br>
+          <b>Laca sectorizada</b> (sustituye al fucsia guía) sobre: logo, sello, bandera, números destacados.<br>
+          Terminación final del estuche: laca mate sobre toda la superficie + sectorizada brillo.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Tipografías</h4>
+        <p>
+          <b>Marca</b> · Didot Display Regular (actual, no cambia).<br>
+          <b>Sello</b> · Helvetica Neue Bold (track +200).<br>
+          <b>Banderas y kickers</b> · Helvetica Neue Medium (track +500).<br>
+          <b>Datos %</b> · Helvetica Bold + Didot Italic para números grandes (mix premium).
+        </p>
+      </div>
+      <div class="card">
+        <h4>Medidas del sello</h4>
+        <p>
+          Estuche frontal: <b>⌀ 22 mm</b>.<br>
+          Etiqueta envase: <b>⌀ 15 mm</b>.<br>
+          POP / catálogo: variable.<br>
+          Web · @1x = 200×200 px · @2x = 400×400 px.<br>
+          Entrega vectorizado: <b>.AI + .SVG + .EPS</b>.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Estructura del estuche</h4>
+        <p>
+          Plegado: 60 × 60 × 165 mm.<br>
+          Galeno-galeno (sin cambios).<br>
+          Cartulina 300 GR.<br>
+          Trabas en solapas: sí (X) — superior + inferior.<br>
+          Granaje cartulina: 300 GR.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Etiqueta envase</h4>
+        <p>
+          Material: BOPP metalizado plata (impresión en negativo).<br>
+          Medidas: 150 mm × 75 mm.<br>
+          Color final: negro + laca sectorizada.<br>
+          Terminación: mate.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Entregables a Freddy</h4>
+        <p>
+          1. <b>Sello vectorizado</b> en outline (4 variantes).<br>
+          2. <b>Estuche frontal</b> con cambios marcados sobre arte actual.<br>
+          3. <b>Cara lateral A</b> reemplazando degradé inferior.<br>
+          4. <b>Etiqueta envase</b> con sello agregado.<br>
+          5. <b>Plantillas IG</b> (1080×1080, 1080×1920).
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div style="text-align:center;padding:60px 32px;color:#555;font-size:11px;letter-spacing:2px;text-transform:uppercase">
+  ALTIÉR · Lab. Cosmetics by PCH · Mayo 2026
+</div>
+
+</body>
+</html>
